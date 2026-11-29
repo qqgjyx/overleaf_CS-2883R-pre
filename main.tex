@@ -108,7 +108,7 @@
   \end{tikzpicture}%
 }
 
-\begin{frame}[t]{Related work: approaches to predicting physical interactions}
+\begin{frame}[t]{Related work: approaches to predicting future states}
 \vspace{-0.9cm}
 
 \begin{columns}[t]
@@ -268,20 +268,16 @@
   \vspace{-0.2cm}
   \footnotesize
   \begin{itemize}\setlength{\itemsep}{12pt}
-    \item<1-> \textbf{\color{pw}Geometry for physical interaction}\\
-      3D positions directly describe distances and contact geometry,
-      rather than visual appearance alone.
+    \item<1-> \textbf{\color{pw}Geometric understanding is important physical interaction}\\
+      3D positions directly describe distances and contact geometry which may be more useful than than visual appearance alone.
 
-    \item<2-> \textbf{\color{pw}A common format across robots}\\
+    \item<2-> \textbf{\color{pw}Supports a common representation across robots}\\
       Point trajectories can describe different gripper shapes and
       robot embodiments without a fixed, robot-specific action vector.
 
-    \item<3-> \textbf{\color{pw}Direct motion supervision}\\
-      Corresponding scene points provide displacement targets.
+    \item<3-> \textbf{\color{pw}Enables direct motion supervision}\\
+      Motion is supervised using the 3D displacements of corresponding points.
 
-    \item<4-> \textbf{\color{pw}Fewer required annotations}\\
-      No explicit object segmentation or material labels are required
-      as model inputs.
   \end{itemize}
   \vfill
   \credit{\S1--3.1}
@@ -293,8 +289,8 @@
   \vfill
   \begin{itemize}\setlength{\itemsep}{16pt}
     \item<1-> A large pretrained \pw{3D world model} with a shared point-flow representation of scene state and robot action.
-    \item<2-> A curated, open-source 3D interaction dataset: approximately \pw{2M trajectories and 500 hours} of real and simulated interaction.
-    \item<3-> A \pw{single pretrained checkpoint} supports diverse real-robot manipulation tasks from one RGB-D capture, without extra demonstrations or post-training.
+    \item<2-> A curated, \pw{open-source 3D interaction dataset}: approximately 2M trajectories and 500 hours of real and simulated interaction.
+    \item<3-> A single pretrained checkpoint supports \pw{diverse real-robot manipulation tasks} from one RGB-D capture, without extra demonstrations or post-training.
   \end{itemize}
   \vfill
   \credit{\S1, contributions}
@@ -756,9 +752,7 @@
   \end{itemize}
 
   \vfill
-  {\scriptsize\color{mute}
-    Sum over future steps $k=1,\ldots,H$ and scene points $i=1,\ldots,N_S$.
-  \par}
+  
   \credit{Eq.~1, \S3.1}
 \end{frame}
 
@@ -812,9 +806,7 @@
   \end{itemize}
 
   \vfill
-  {\scriptsize\color{mute}
-    Points marked invisible by the annotation tracker are excluded from supervision.
-  \par}
+
   \credit{Eq.~1, \S3.1; \S5.1}
 \end{frame}
 
